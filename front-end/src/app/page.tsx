@@ -18,7 +18,7 @@ export default function Home() {
           </h1>
         </div>
 
-        <p className="text-text-secondary mb-8 leading-8">
+        <p className="text-text-secondary mb-8 leading-8 ">
           تحلیل الگوهای خرید مشتریان و شناسایی فرصت‌های افزایش فروش با استفاده
           از PCA و SVD
         </p>
