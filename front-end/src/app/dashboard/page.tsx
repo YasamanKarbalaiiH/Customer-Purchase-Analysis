@@ -173,6 +173,10 @@ export default function Home() {
             <p className="mt-1 text-sm text-text-secondary">
               نمای کلی از اطلاعات بارگذاری‌شده در پروژه
             </p>
+            <p className="mt-1 text-sm text-text-secondary">
+              نکته : دیتاست استفاده شده در پروژه استاندارد نمیباشد و تنها جنبه
+              تمرین و آموزش دارد.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
