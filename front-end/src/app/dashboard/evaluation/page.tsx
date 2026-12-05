@@ -209,7 +209,7 @@ export default function EvaluationPage() {
           </p>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto hidden md:block">
           <table className="w-full text-right text-sm">
             <thead>
               <tr className="border-b border-border text-text-secondary">
@@ -252,6 +252,72 @@ export default function EvaluationPage() {
               ))}
             </tbody>
           </table>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 md:hidden">
+          {data.svd_results.map((result) => (
+            <div
+              key={result.k}
+              className="rounded-xl border border-border bg-white p-4 shadow-sm"
+            >
+              <div className="mb-4 flex items-center justify-between">
+                <span className="text-xs text-text-secondary">
+                  تعداد مؤلفه‌ها (k)
+                </span>
+                <span className="rounded-lg bg-primary-light px-3 py-1 text-sm font-bold text-primary">
+                  {result.k}
+                </span>
+              </div>
+
+              <div className="mb-3 rounded-lg bg-primary-light p-3">
+                <span className="text-xs text-text-secondary">Precision@5</span>
+                <p
+                  className="mt-2 text-lg font-bold text-primary-dark"
+                  dir="ltr"
+                >
+                  {result.precision_at_5}٪
+                </p>
+              </div>
+
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs text-text-secondary">
+                    تعداد پیشنهادهای موفق
+                  </span>
+                  <span
+                    className="text-sm font-medium text-text-primary"
+                    dir="ltr"
+                  >
+                    {result.total_hits} از {result.total_recommendations}
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs text-text-secondary">
+                    مشتریان دارای پیشنهاد موفق
+                  </span>
+                  <span
+                    className="text-sm font-medium text-text-primary"
+                    dir="ltr"
+                  >
+                    {result.customers_with_hits}
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs text-text-secondary">
+                    نرخ موفقیت مشتریان
+                  </span>
+                  <span
+                    className="text-sm font-semibold text-primary-dark"
+                    dir="ltr"
+                  >
+                    {result.customer_hit_rate}٪
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
 
         <div className="mt-6 rounded-xl bg-purple-bg/30 p-5">
@@ -371,7 +437,7 @@ export default function EvaluationPage() {
               سه دپارتمان دارای بیشترین مشتری بالقوه
             </h3>
 
-            <div className="mb-8 overflow-x-auto">
+            <div className="hidden md:block mb-8 overflow-x-auto">
               <table className="w-full min-w-137.5 text-right text-sm">
                 <thead>
                   <tr className="border-b border-border text-text-secondary">
@@ -403,6 +469,70 @@ export default function EvaluationPage() {
                   ))}
                 </tbody>
               </table>
+            </div>
+
+            <div className="mb-8 grid grid-cols-1 gap-3 md:hidden">
+              {selectedPCA.top_three_departments.map((item, index) => (
+                <div
+                  key={item.department}
+                  className="rounded-xl border border-border bg-white p-4 shadow-sm"
+                >
+                  <div className="mb-4 flex items-center justify-between">
+                    <span className="text-xs text-text-secondary">رتبه</span>
+                    <span className="rounded-lg bg-primary-light px-3 py-1 text-sm font-bold text-primary">
+                      {index + 1}
+                    </span>
+                  </div>
+
+                  <div className="mb-4">
+                    <span className="text-xs text-text-secondary">
+                      دپارتمان
+                    </span>
+                    <p className="mt-1 text-sm font-semibold text-text-primary">
+                      {item.department}
+                    </p>
+                  </div>
+
+                  <div className="space-y-3 border-t border-border pt-4">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-xs text-text-secondary">
+                        مشتریان بالقوه
+                      </span>
+                      <span
+                        className="text-sm font-medium text-text-primary"
+                        dir="ltr"
+                      >
+                        {item.potential_customers}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-xs text-text-secondary">
+                        نرخ خرید بالقوه
+                      </span>
+                      <span
+                        className="text-sm font-semibold text-primary-dark"
+                        dir="ltr"
+                      >
+                        {item.potential_purchase_rate}٪
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-xs text-text-secondary">
+                        اختلاف نرخ خرید
+                      </span>
+                      <span
+                        className="text-sm font-semibold text-text-primary"
+                        dir="ltr"
+                      >
+                        {item.rate_difference > 0 ? "+" : ""}
+                        {item.rate_difference} واحد درصد
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
 
             <h3 className="mb-4 font-semibold text-text-primary">

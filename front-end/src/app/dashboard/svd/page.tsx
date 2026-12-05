@@ -184,7 +184,7 @@ export default function SVDPage() {
           مقایسه کیفیت بازسازی با تعداد مؤلفه‌های مختلف
         </p>
 
-        <div className="mt-6 overflow-x-auto">
+        <div className="mt-6 overflow-x-auto hidden md:block">
           <table className="w-full min-w-150 text-right text-sm">
             <thead>
               <tr className="border-b border-border text-text-secondary">
@@ -220,6 +220,61 @@ export default function SVDPage() {
               ))}
             </tbody>
           </table>
+        </div>
+        <div className="mt-6 grid grid-cols-1 gap-3 md:hidden">
+          {reconstructionResults.map((item) => (
+            <div
+              key={item.components}
+              className="rounded-xl border border-border bg-white p-4 shadow-sm"
+            >
+              <div className="mb-4 flex items-center justify-between">
+                <span className="text-xs text-text-secondary">
+                  تعداد مؤلفه‌ها (k)
+                </span>
+                <span className="rounded-lg bg-primary-light px-3 py-1 text-sm font-bold text-primary">
+                  {item.components}
+                </span>
+              </div>
+
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs text-text-secondary">
+                    خطای بازسازی
+                  </span>
+                  <span
+                    className="text-sm font-medium text-text-primary"
+                    dir="ltr"
+                  >
+                    {item.reconstruction_error.toFixed(6)}
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs text-text-secondary">
+                    انرژی حفظ‌شده
+                  </span>
+                  <span
+                    className="text-sm font-semibold text-primary-dark"
+                    dir="ltr"
+                  >
+                    {item.retained_energy.toFixed(2)}٪
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs text-text-secondary">
+                    ابعاد ماتریس بازسازی‌شده
+                  </span>
+                  <span
+                    className="text-sm font-medium text-text-primary"
+                    dir="ltr"
+                  >
+                    {item.reconstructed_shape.join(" × ")}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 

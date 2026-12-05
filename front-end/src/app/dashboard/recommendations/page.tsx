@@ -199,7 +199,7 @@ export default function RecommendationsPage() {
             {currentCustomer.purchased_products_count}
           </p>
 
-          <div className="mt-5 overflow-x-auto">
+          <div className="hidden md:block mt-5 overflow-x-auto">
             <table className="w-full min-w-112.5 text-right text-sm">
               <thead>
                 <tr className="border-b border-border text-text-secondary">
@@ -231,6 +231,50 @@ export default function RecommendationsPage() {
               </tbody>
             </table>
           </div>
+
+          <div className="mt-5 grid grid-cols-1 gap-3 md:hidden">
+            {currentCustomer.recommendations.map((item, index) => (
+              <div
+                key={item.product_id}
+                className="rounded-xl border border-border bg-white p-4 shadow-sm"
+              >
+                <div className="mb-4 flex items-center justify-between">
+                  <span className="text-xs text-text-secondary">
+                    رتبه پیشنهاد
+                  </span>
+                  <span className="rounded-lg bg-primary-light px-3 py-1 text-sm font-bold text-primary">
+                    {index + 1}
+                  </span>
+                </div>
+
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-xs text-text-secondary">
+                      شناسه محصول
+                    </span>
+                    <span
+                      className="text-sm font-medium text-text-primary"
+                      dir="ltr"
+                    >
+                      {item.product_id}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-xs text-text-secondary">
+                      امتیاز پیش‌بینی‌شده
+                    </span>
+                    <span
+                      className="text-sm font-semibold text-primary-dark"
+                      dir="ltr"
+                    >
+                      {item.score?.toFixed(6) ?? "-"}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         </section>
       )}
 
@@ -245,7 +289,7 @@ export default function RecommendationsPage() {
             به‌عنوان پیشنهاد انتخاب می‌شوند.
           </p>
 
-          <div className="mt-5 overflow-x-auto">
+          <div className="hidden md:block mt-5 overflow-x-auto">
             <table className="w-full min-w-100 text-right text-sm">
               <thead>
                 <tr className="border-b border-border text-text-secondary">
@@ -276,6 +320,50 @@ export default function RecommendationsPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+
+          <div className="mt-5 grid grid-cols-1 gap-3 md:hidden">
+            {baselineCustomer.recommendations.map((item, index) => (
+              <div
+                key={item.product_id}
+                className="rounded-xl border border-border bg-white p-4 shadow-sm"
+              >
+                <div className="mb-4 flex items-center justify-between">
+                  <span className="text-xs text-text-secondary">
+                    رتبه پیشنهاد
+                  </span>
+                  <span className="rounded-lg bg-primary-light px-3 py-1 text-sm font-bold text-primary">
+                    {index + 1}
+                  </span>
+                </div>
+
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-xs text-text-secondary">
+                      شناسه محصول
+                    </span>
+                    <span
+                      className="text-sm font-medium text-text-primary"
+                      dir="ltr"
+                    >
+                      {item.product_id}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-xs text-text-secondary">
+                      تعداد خرید توسط مشتریان
+                    </span>
+                    <span
+                      className="text-sm font-semibold text-primary-dark"
+                      dir="ltr"
+                    >
+                      {item.popularity}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
       )}

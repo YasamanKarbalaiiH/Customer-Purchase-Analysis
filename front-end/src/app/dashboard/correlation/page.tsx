@@ -208,7 +208,7 @@ export default function CorrelationPage() {
             </div>
 
             {stepThree.top_five_positive_pairs.length > 0 ? (
-              <div className="overflow-x-auto">
+              <div className="hidden md:block overflow-x-auto">
                 <table className="w-full min-w-162.5 text-right text-sm">
                   <thead>
                     <tr className="border-b border-border text-text-secondary">
@@ -255,6 +255,77 @@ export default function CorrelationPage() {
                 جفت محصولی با همبستگی مثبت پیدا نشد.
               </p>
             )}
+
+            <div className="grid grid-cols-1 gap-3 md:hidden">
+              {stepThree.top_five_positive_pairs.map((pair, index) => (
+                <div
+                  key={`${pair.product_a}-${pair.product_b}`}
+                  className="rounded-xl border border-border bg-white p-4 shadow-sm"
+                >
+                  <div className="mb-4 flex items-center justify-between">
+                    <span className="text-xs text-text-secondary">
+                      جفت محصول {index + 1}
+                    </span>
+
+                    <span className="rounded-lg bg-primary-light px-3 py-1 text-xs font-semibold text-primary">
+                      همبستگی مثبت
+                    </span>
+                  </div>
+
+                  <div className="space-y-3">
+                    <div className="flex flex-col gap-1">
+                      <span className="text-xs text-text-secondary">
+                        محصول اول
+                      </span>
+                      <span
+                        className="text-sm font-medium text-text-primary"
+                        dir="ltr"
+                      >
+                        {pair.product_a}
+                      </span>
+                    </div>
+
+                    <div className="flex flex-col gap-1">
+                      <span className="text-xs text-text-secondary">
+                        محصول دوم
+                      </span>
+                      <span
+                        className="text-sm font-medium text-text-primary"
+                        dir="ltr"
+                      >
+                        {pair.product_b}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="mt-4 grid grid-cols-2 gap-3 border-t border-border pt-4">
+                    <div className="rounded-lg bg-background p-3">
+                      <span className="text-xs text-text-secondary">
+                        کوواریانس
+                      </span>
+                      <p
+                        className="mt-2 text-sm font-semibold text-text-primary"
+                        dir="ltr"
+                      >
+                        {pair.covariance.toFixed(6)}
+                      </p>
+                    </div>
+
+                    <div className="rounded-lg bg-primary-light p-3">
+                      <span className="text-xs text-text-secondary">
+                        همبستگی
+                      </span>
+                      <p
+                        className="mt-2 text-sm font-bold text-primary-dark"
+                        dir="ltr"
+                      >
+                        {pair.correlation.toFixed(6)}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </section>
 
           <section className="rounded-2xl border border-border bg-white p-5 sm:p-6">

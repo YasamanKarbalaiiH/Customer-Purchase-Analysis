@@ -213,7 +213,7 @@ export default function OpportunitiesPage() {
               سه دپارتمان برتر
             </h3>
 
-            <div className="overflow-x-auto">
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full min-w-137.5 text-sm">
                 <thead>
                   <tr className="border-b border-border text-right text-text-secondary">
@@ -247,6 +247,57 @@ export default function OpportunitiesPage() {
                 </tbody>
               </table>
             </div>
+
+            <div className="grid grid-cols-1 gap-3 md:hidden">
+              {selectedResult.top_three_departments.map((department, index) => (
+                <div
+                  key={department.department}
+                  className="rounded-xl border border-border bg-white p-4 shadow-sm"
+                >
+                  <div className="mb-4 flex items-center justify-between">
+                    <span className="text-xs text-text-secondary">رتبه</span>
+                    <span className="rounded-lg bg-primary-light px-3 py-1 text-sm font-bold text-primary">
+                      {index + 1}
+                    </span>
+                  </div>
+
+                  <div className="mb-4">
+                    <span className="text-xs text-text-secondary">
+                      دپارتمان
+                    </span>
+                    <p className="mt-1 text-sm font-semibold text-text-primary">
+                      {department.department}
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3 border-t border-border pt-4">
+                    <div className="rounded-lg bg-background p-3">
+                      <span className="text-xs text-text-secondary">
+                        مشتریان بالقوه
+                      </span>
+                      <p
+                        className="mt-2 text-sm font-semibold text-text-primary"
+                        dir="ltr"
+                      >
+                        {department.potential_customers}
+                      </p>
+                    </div>
+
+                    <div className="rounded-lg bg-primary-light p-3">
+                      <span className="text-xs text-text-secondary">
+                        درصد مشتریان بالقوه
+                      </span>
+                      <p
+                        className="mt-2 text-sm font-bold text-primary-dark"
+                        dir="ltr"
+                      >
+                        {department.potential_percentage}%
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </>
         )}
       </div>
@@ -260,7 +311,7 @@ export default function OpportunitiesPage() {
             آمار مشتریان و فرصت‌های فروش هر دپارتمان
           </p>
 
-          <div className="mt-6 overflow-x-auto">
+          <div className="hidden md:block mt-6 overflow-x-auto">
             <table className="w-full min-w-175 text-sm">
               <thead>
                 <tr className="border-b border-border text-right text-text-secondary">
@@ -295,6 +346,72 @@ export default function OpportunitiesPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-3 md:hidden">
+            {selectedResult.department_summary.map((department) => (
+              <div
+                key={department.department}
+                className="rounded-xl border border-border bg-white p-4 shadow-sm"
+              >
+                <div className="mb-4 border-b border-border pb-3">
+                  <span className="text-xs text-text-secondary">دپارتمان</span>
+                  <p className="mt-1 text-sm font-semibold text-text-primary">
+                    {department.department}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="rounded-lg bg-background p-3">
+                    <span className="text-xs text-text-secondary">
+                      خریداران
+                    </span>
+                    <p
+                      className="mt-2 text-sm font-semibold text-text-primary"
+                      dir="ltr"
+                    >
+                      {department.buyers_count}
+                    </p>
+                  </div>
+
+                  <div className="rounded-lg bg-background p-3">
+                    <span className="text-xs text-text-secondary">
+                      فاقدان خرید
+                    </span>
+                    <p
+                      className="mt-2 text-sm font-semibold text-text-primary"
+                      dir="ltr"
+                    >
+                      {department.nonbuyers_count}
+                    </p>
+                  </div>
+
+                  <div className="rounded-lg bg-primary-light p-3">
+                    <span className="text-xs text-text-secondary">
+                      مشتریان بالقوه
+                    </span>
+                    <p
+                      className="mt-2 text-sm font-bold text-primary-dark"
+                      dir="ltr"
+                    >
+                      {department.potential_customers}
+                    </p>
+                  </div>
+
+                  <div className="rounded-lg bg-primary-light p-3">
+                    <span className="text-xs text-text-secondary">
+                      درصد مشتریان بالقوه
+                    </span>
+                    <p
+                      className="mt-2 text-sm font-bold text-primary-dark"
+                      dir="ltr"
+                    >
+                      {department.potential_percentage}%
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       )}

@@ -350,7 +350,7 @@ export default function Home() {
                 پنج محصول با بیشترین تعداد خریدار
               </h4>
 
-              <div className="overflow-x-auto">
+              <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-right text-sm">
                   <thead>
                     <tr className="border-b border-border text-text-secondary">
@@ -374,6 +374,34 @@ export default function Home() {
                     ))}
                   </tbody>
                 </table>
+              </div>
+              <div className="grid grid-cols-1 gap-3 md:hidden">
+                {stepTwo.top_five_products.map((product, index) => (
+                  <div
+                    key={product.product_column}
+                    className="rounded-xl border border-border bg-white p-4 shadow-sm"
+                  >
+                    <div className="mb-3 flex items-center justify-between">
+                      <span className="text-xs text-text-secondary">
+                        محصول {index + 1}
+                      </span>
+
+                      <span className="rounded-lg bg-primary-light px-3 py-1 text-xs font-medium text-primary">
+                        {product.product_column}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between border-t border-border pt-3">
+                      <span className="text-sm text-text-secondary">
+                        تعداد خریداران
+                      </span>
+
+                      <span className="text-lg font-bold text-primary-dark">
+                        {product.customer_count}
+                      </span>
+                    </div>
+                  </div>
+                ))}
               </div>
 
               <div className="mt-5 flex flex-wrap gap-6 text-sm text-text-secondary">
@@ -400,7 +428,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full min-w-125 text-right text-sm">
               <thead>
                 <tr className="border-b border-border text-text-secondary">
@@ -440,6 +468,58 @@ export default function Home() {
                 )}
               </tbody>
             </table>
+          </div>
+          <div className="grid grid-cols-1 gap-3 md:hidden">
+            {data?.products_preview.map((product) => (
+              <div
+                key={product.product_id}
+                className="rounded-xl border border-border bg-white p-4 shadow-sm"
+              >
+                {/* Product ID */}
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <span className="text-xs text-text-secondary">
+                    شناسه محصول
+                  </span>
+
+                  <span
+                    className="rounded-lg bg-primary-light px-3 py-1 text-xs font-medium text-primary"
+                    dir="ltr"
+                  >
+                    {product.product_id}
+                  </span>
+                </div>
+
+                <div className="space-y-3 border-t border-border pt-3">
+                  {/* Product Name */}
+                  <div className="flex flex-col gap-1">
+                    <span className="text-xs text-text-secondary">
+                      نام محصول
+                    </span>
+
+                    <span className="text-sm font-medium text-text">
+                      {product.product_name || "—"}
+                    </span>
+                  </div>
+
+                  {/* Department */}
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs text-text-secondary">
+                      دسته‌بندی
+                    </span>
+
+                    <span className="rounded-lg bg-background px-3 py-1 text-xs text-text">
+                      {product.department || "—"}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+
+            {!loading && data?.products_preview.length === 0 && (
+              <div className="rounded-xl border border-border bg-white p-6 text-center text-sm text-text-muted">
+                محصولی برای نمایش وجود ندارد.
+              </div>
+            )}
           </div>
         </section>
       </main>
